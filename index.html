@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>THE NINETH CHURCH</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -17,6 +17,36 @@
       color: white;
       padding: 20px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Giant Background Hover Text */
+    #bg-name {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      font-family: 'UnifrakturMaguntia', Georgia, serif;
+      font-size: clamp(65px, 18vw, 220px);
+      color: rgba(0, 242, 254, 0.08);
+      text-shadow: 0 0 40px rgba(0, 242, 254, 0.12);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #bg-name.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Keep Content Above Background Text */
+    h2, .grid {
+      position: relative;
+      z-index: 1;
     }
 
     /* Full-Screen Opening Splash */
@@ -111,7 +141,8 @@
     .card {
       text-decoration: none;
       color: white;
-      background: #14141f;
+      background: rgba(20, 20, 31, 0.85);
+      backdrop-filter: blur(4px);
       border: 1px solid #2a2a3d;
       padding: 18px 28px;
       border-radius: 12px;
@@ -168,6 +199,8 @@
   </style>
 </head>
 <body>
+  <div id="bg-name"></div>
+
   <div id="intro">
     <h1>THE NINETH CHURCH</h1>
     <button id="enterBtn" onclick="startExperience()">Enter</button>
@@ -210,11 +243,31 @@
   </div>
 
   <script>
+    const bgName = document.getElementById('bg-name');
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+      const personName = card.querySelector('.name').textContent;
+
+      card.addEventListener('mouseenter', () => {
+        bgName.textContent = personName;
+        bgName.classList.add('active');
+      });
+
+      card.addEventListener('mouseleave', () => {
+        bgName.classList.remove('active');
+      });
+
+      card.addEventListener('touchstart', () => {
+        bgName.textContent = personName;
+        bgName.classList.add('active');
+      }, { passive: true });
+    });
+
     function playIntroSound() {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const now = ctx.currentTime;
 
-      // Deep cinematic bass drop
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
@@ -230,7 +283,6 @@
       osc.start(now);
       osc.stop(now + 2.2);
 
-      // Shimmering synth chord
       [220, 330, 440].forEach(freq => {
         const chime = ctx.createOscillator();
         const cGain = ctx.createGain();
