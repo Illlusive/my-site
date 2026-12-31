@@ -1,38 +1,109 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Squad</title>
+  <title>THE SQUAD</title>
   <style>
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      font-family: Arial, sans-serif;
+      background: #0a0a0f;
+      font-family: 'Segoe UI', Arial, sans-serif;
       color: white;
+      padding: 20px;
+    }
+    h2 {
+      letter-spacing: 6px;
+      font-size: 16px;
+      color: #00f2fe;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 750px;
+    }
+    .card {
+      text-decoration: none;
+      color: white;
+      background: #14141f;
+      border: 1px solid #2a2a3d;
+      padding: 18px 28px;
+      border-radius: 12px;
       text-align: center;
+      min-width: 130px;
+      transition: all 0.25s ease;
     }
-    .box {
-      padding: 30px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      max-width: 90%;
+    .name {
+      display: block;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
     }
-    h1 {
-      font-size: 28px;
-      letter-spacing: 3px;
-      line-height: 1.6;
-      margin: 0;
+    .handle {
+      display: block;
+      font-size: 13px;
+      color: #8a8aa3;
+      letter-spacing: 0.5px;
+    }
+    .card:hover, .card:active {
+      transform: translateY(-5px);
+      border-color: #00f2fe;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+    .card:hover .name, .card:active .name {
+      color: #00f2fe;
+    }
+    .card:hover .handle, .card:active .handle {
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>KAREEM • MUGUNA • JOSHUA • BRAYO • EVANS • TREVOR • OWENGA • ISSACK</h1>
+  <h2>The Squad</h2>
+  <div class="grid">
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">KAREEM</span>
+      <span class="handle">@militan_0fficial</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">MUGUNA</span>
+      <span class="handle">@brian_vad</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">JOSHUA</span>
+      <span class="handle">@g_a_z_a_k_i_n_g</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">BRAYO</span>
+      <span class="handle">@rill__bad_man</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">EVANS</span>
+      <span class="handle">@evans80683</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">TREVOR</span>
+      <span class="handle">@ndende_tm</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">OWENGA</span>
+      <span class="handle">@joshuabruckly</span>
+    </a>
+    <a class="card" href="https://instagram.com" target="_blank">
+      <span class="name">ISSACK</span>
+      <span class="handle">@underrated_esir</span>
+    </a>
   </div>
 </body>
 </html>
+
