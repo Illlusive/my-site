@@ -5,50 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>THE NINETH CHURCH</title>
   <link id="favicon" rel="icon" type="image/svg+xml">
-  <link id="fontLink" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #0a0a0f; font-family: 'Segoe UI', Arial, sans-serif; color: white; padding: 20px; overflow-x: hidden; position: relative; }
     #particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    #bg-name { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(0.9); font-family: 'Rubik Spray Paint', Impact, cursive; font-size: clamp(65px, 18vw, 220px); color: rgba(0, 242, 254, 0.12); text-shadow: 0 0 40px rgba(0, 242, 254, 0.18); letter-spacing: 6px; white-space: nowrap; pointer-events: none; user-select: none; z-index: 1; opacity: 0; transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    #bg-name { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(0.9); font-family: 'Rubik Spray Paint', Impact, cursive; font-size: clamp(65px, 18vw, 220px); color: rgba(0, 242, 254, 0.12); text-shadow: 0 0 40px rgba(0, 242, 254, 0.18); letter-spacing: 6px; white-space: nowrap; pointer-events: none; user-select: none; z-index: 1; opacity: 0; transition: 0.3s ease; }
     #bg-name.active { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
     h2, .grid, #shareBtn { position: relative; z-index: 2; }
-    #intro { position: fixed; inset: 0; background: #050508; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 20px; text-align: center; transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease; }
-    #intro h1 { font-size: clamp(26px, 6vw, 52px); color: #00f2fe; text-transform: uppercase; letter-spacing: 14px; opacity: 0.25; margin-bottom: 35px; transition: all 1.2s ease-out; }
-    #enterBtn { background: transparent; color: #00f2fe; border: 1px solid #00f2fe; padding: 14px 36px; font-size: 15px; letter-spacing: 4px; text-transform: uppercase; border-radius: 30px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 242, 254, 0.25); transition: all 0.25s ease; }
-    #enterBtn:hover, #enterBtn:active { background: #00f2fe; color: #050508; box-shadow: 0 0 25px rgba(0, 242, 254, 0.8); }
+    #intro { position: fixed; inset: 0; background: #050508; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 20px; text-align: center; transition: 0.8s cubic-bezier(0.77, 0, 0.175, 1); }
+    #intro h1 { font-size: clamp(26px, 6vw, 52px); color: #00f2fe; text-transform: uppercase; letter-spacing: 14px; opacity: 0.25; margin-bottom: 35px; transition: 1.2s ease-out; }
+    #enterBtn, #shareBtn { background: transparent; color: #00f2fe; border: 1px solid #00f2fe; padding: 14px 36px; font-size: 15px; letter-spacing: 4px; text-transform: uppercase; border-radius: 30px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 242, 254, 0.25); transition: 0.25s ease; }
+    #enterBtn:hover, #shareBtn:hover { background: #00f2fe; color: #050508; box-shadow: 0 0 25px rgba(0, 242, 254, 0.8); }
     body.started #intro h1 { opacity: 1; letter-spacing: 8px; text-shadow: 0 0 30px rgba(0, 242, 254, 0.9); transform: scale(1.05); }
     body.started #enterBtn { opacity: 0; pointer-events: none; }
     body.hide-intro #intro { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-    h2 { letter-spacing: 6px; font-size: 20px; color: #00f2fe; margin-bottom: 30px; text-transform: uppercase; text-align: center; opacity: 0; transform: translateY(-20px); transition: all 0.7s ease-out 0.3s; }
+    h2 { letter-spacing: 6px; font-size: 20px; color: #00f2fe; margin-bottom: 30px; text-transform: uppercase; text-align: center; opacity: 0; transform: translateY(-20px); transition: 0.7s ease-out 0.3s; }
     body.hide-intro h2 { opacity: 1; transform: translateY(0); }
     .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 750px; }
-    .card { text-decoration: none; color: white; background: rgba(20, 20, 31, 0.82); backdrop-filter: blur(4px); border: 1px solid #2a2a3d; padding: 18px 28px; border-radius: 12px; text-align: center; min-width: 130px; opacity: 0; transform: translateY(35px) scale(0.9); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
-    body.hide-intro .card { opacity: 1; transform: translateY(0) scale(1); }
-    body.hide-intro .card:nth-child(1) { transition-delay: 0.4s; }
-    body.hide-intro .card:nth-child(2) { transition-delay: 0.5s; }
-    body.hide-intro .card:nth-child(3) { transition-delay: 0.6s; }
-    body.hide-intro .card:nth-child(4) { transition-delay: 0.7s; }
-    body.hide-intro .card:nth-child(5) { transition-delay: 0.8s; }
-    body.hide-intro .card:nth-child(6) { transition-delay: 0.9s; }
-    body.hide-intro .card:nth-child(7) { transition-delay: 1.0s; }
-    body.hide-intro .card:nth-child(8) { transition-delay: 1.1s; }
+    .card { text-decoration: none; color: white; background: rgba(20, 20, 31, 0.82); backdrop-filter: blur(4px); border: 1px solid #2a2a3d; padding: 18px 28px; border-radius: 12px; text-align: center; min-width: 130px; opacity: 0; transform: translateY(35px) scale(0.9); transition: 0.5s ease; }
+    body.hide-intro .card { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.5s; }
+    body.hide-intro .card:hover { transform: translateY(-5px) scale(1.03); border-color: #00f2fe; box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transition-delay: 0s; }
     .name { display: block; font-size: 20px; font-weight: bold; letter-spacing: 2px; margin-bottom: 6px; }
-    .handle { display: block; font-size: 13px; color: #8a8aa3; letter-spacing: 0.5px; }
-    body.hide-intro .card:hover, body.hide-intro .card:active { transform: translateY(-5px) scale(1.03); border-color: #00f2fe; box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transition-delay: 0s; }
-    .card:hover .name, .card:active .name { color: #00f2fe; }
-    .card:hover .handle, .card:active .handle { color: #ffffff; }
-    #shareBtn { margin-top: 32px; background: rgba(20, 20, 31, 0.85); color: #00f2fe; border: 1px solid #2a2a3d; padding: 11px 26px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; border-radius: 25px; cursor: pointer; opacity: 0; transform: translateY(20px); transition: all 0.4s ease 1.2s, border-color 0.25s ease, box-shadow 0.25s ease; }
-    body.hide-intro #shareBtn { opacity: 1; transform: translateY(0); }
-    #shareBtn:hover, #shareBtn:active { border-color: #00f2fe; box-shadow: 0 0 15px rgba(0, 242, 254, 0.35); background: #00f2fe; color: #050508; transition-delay: 0s; }
+    .handle { display: block; font-size: 13px; color: #8a8aa3; }
+    .card:hover .name { color: #00f2fe; }
+    .card:hover .handle { color: #fff; }
+    #shareBtn { margin-top: 32px; padding: 11px 26px; font-size: 12px; opacity: 0; transform: translateY(20px); }
+    body.hide-intro #shareBtn { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
   </style>
 </head>
 <body>
-  <canvas id="particles"></canvas>
-  <div id="bg-name"></div>
-  <div id="intro">
-    <h1>THE NINETH CHURCH</h1>
-    <button id="enterBtn" onclick="startExperience()">Enter</button>
-  </div>
+  <canvas id="particles"></canvas><div id="bg-name"></div>
+  <div id="intro"><h1>THE NINETH CHURCH</h1><button id="enterBtn" onclick="startExperience()">Enter</button></div>
   <h2>THE NINETH CHURCH</h2>
   <div class="grid">
     <a class="card" href="#" target="_blank"><span class="name">KAREEM</span><span class="handle">@militan_0fficial</span></a>
@@ -62,56 +49,28 @@
   </div>
   <button id="shareBtn" onclick="shareSite()">Share Link</button>
   <script>
-    const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#050508"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#00f2fe" stroke-width="3"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#00f2fe" font-family="Arial, sans-serif" font-weight="bold" font-size="38">9</text></svg>`;
-    document.getElementById('favicon').href = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgIcon);
-    document.getElementById('fontLink').href = 'https://googleapis.com';
-
-    const canvas = document.getElementById('particles'), ctx2d = canvas.getContext('2d');
-    let width, height, dots = [];
-    function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resizeCanvas); resizeCanvas();
-    for (let i = 0; i < 55; i++) { dots.push({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2 + 0.6, vx: (Math.random() - 0.5) * 0.4, vy: -Math.random() * 0.6 - 0.15, alpha: Math.random() * 0.5 + 0.2 }); }
-    function animateParticles() {
-      ctx2d.clearRect(0, 0, width, height);
-      dots.forEach(d => {
-        d.x += d.vx; d.y += d.vy;
-        if (d.y < 0) { d.y = height; d.x = Math.random() * width; }
-        if (d.x < 0) d.x = width; if (d.x > width) d.x = 0;
-        ctx2d.beginPath(); ctx2d.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx2d.fillStyle = `rgba(0, 242, 254, ${d.alpha})`; ctx2d.shadowBlur = 8; ctx2d.shadowColor = '#00f2fe'; ctx2d.fill();
-      });
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
-
-    const bgName = document.getElementById('bg-name');
-    document.querySelectorAll('.card').forEach(card => {
-      const personName = card.querySelector('.name').textContent;
-      const username = card.querySelector('.handle').textContent.replace('@', '').trim();
-      card.href = 'https://instagram.com' + username + '/';
-      card.addEventListener('mouseenter', () => { bgName.textContent = personName; bgName.classList.add('active'); });
-      card.addEventListener('mouseleave', () => { bgName.classList.remove('active'); });
-      card.addEventListener('touchstart', () => { bgName.textContent = personName; bgName.classList.add('active'); }, { passive: true });
+    var p = 'https://';
+    document.getElementById('favicon').href = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="' + p + 'www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#050508"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#00f2fe" stroke-width="3"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#00f2fe" font-family="Arial" font-weight="bold" font-size="38">9</text></svg>');
+    var c = document.getElementById('particles'), x = c.getContext('2d'), w, h, d = [];
+    function rz() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; } window.onresize = rz; rz();
+    for (var i = 0; i < 55; i++) d.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+0.6, vx: (Math.random()-0.5)*0.4, vy: -Math.random()*0.6-0.15, a: Math.random()*0.5+0.2 });
+    (function loop() { x.clearRect(0,0,w,h); d.forEach(function(o) { o.x+=o.vx; o.y+=o.vy; if(o.y<0){o.y=h;o.x=Math.random()*w;} if(o.x<0)o.x=w; if(o.x>w)o.x=0; x.beginPath(); x.arc(o.x,o.y,o.r,0,6.28); x.fillStyle='rgba(0,242,254,'+o.a+')'; x.shadowBlur=8; x.shadowColor='#00f2fe'; x.fill(); }); requestAnimationFrame(loop); })();
+    var bg = document.getElementById('bg-name');
+    document.querySelectorAll('.card').forEach(function(el) {
+      var n = el.querySelector('.name').textContent, u = el.querySelector('.handle').textContent.replace('@','').trim();
+      el.href = p + 'https://instagram.com' + u + '/';
+      el.onmouseenter = el.ontouchstart = function() { bg.textContent = n; bg.classList.add('active'); };
+      el.onmouseleave = function() { bg.classList.remove('active'); };
     });
-
-    function playIntroSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx(), now = ctx.currentTime;
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(38, now + 1.5);
-        gain.gain.setValueAtTime(0.01, now); gain.gain.linearRampToValueAtTime(0.6, now + 0.15); gain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 2.2);
-        [220, 330, 440].forEach(freq => {
-          const chime = ctx.createOscillator(), cGain = ctx.createGain();
-          chime.type = 'triangle'; chime.frequency.setValueAtTime(freq, now + 0.1);
-          cGain.gain.setValueAtTime(0.001, now + 0.1); cGain.gain.linearRampToValueAtTime(0.08, now + 0.5); cGain.gain.exponentialRampToValueAtTime(0.001, now + 2.0);
-          chime.connect(cGain); cGain.connect(ctx.destination); chime.start(now + 0.1); chime.stop(now + 2.0);
-        });
-      } catch (e) {}
-    }
-
     function startExperience() {
-      document.body.classList.add('started');
-      setTimeout(() => { document.body.classList.add('hide-intro'); }, 1500);
+      document.body.classList.add('started'); setTimeout(function() { document.body.classList.add('hide-intro'); }, 1500);
+      try { var A = window.AudioContext || window.webkitAudioContext, ctx = new A(), t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(38,t+1.5); g.gain.setValueAtTime(0.01,t); g.gain.linearRampToValueAtTime(0.6,t+0.15); g.gain.exponentialRampToValueAtTime(0.001,t+2.2); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+2.2); } catch(e) {}
+    }
+    function shareSite() {
+      var b = document.getElementById('shareBtn');
+      if (navigator.share) { navigator.share({ title: 'THE NINETH CHURCH', url: window.location.href }).catch(function(){}); }
+      else { navigator.clipboard.writeText(window.location.href); b.textContent = 'Link Copied!'; setTimeout(function(){ b.textContent = 'Share Link'; }, 2000); }
+    }
+  </script>
+</body>
+</html>
