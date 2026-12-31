@@ -58,7 +58,8 @@
     var bg = document.getElementById('bg-name');
     document.querySelectorAll('.card').forEach(function(el) {
       var n = el.querySelector('.name').textContent, u = el.querySelector('.handle').textContent.replace('@','').trim();
-      el.href = p + 'https://instagram.com' + u + '/';
+      el.href = 'https://instagram.com' + u + '/';
+
       el.onmouseenter = el.ontouchstart = function() { bg.textContent = n; bg.classList.add('active'); };
       el.onmouseleave = function() { bg.classList.remove('active'); };
     });
