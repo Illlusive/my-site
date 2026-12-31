@@ -7,36 +7,41 @@
   <link id="favicon" rel="icon" type="image/svg+xml">
   <link id="fontLink" rel="stylesheet">
   <style>
+    :root { --accent: #00f2fe; --rgb: 0, 242, 254; }
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #0a0a0f; font-family: 'Segoe UI', Arial, sans-serif; color: white; padding: 20px; overflow-x: hidden; position: relative; }
     #particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    #bg-name { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(0.9); font-family: 'Rubik Spray Paint', Impact, cursive; font-size: clamp(65px, 18vw, 220px); color: rgba(0, 242, 254, 0.12); text-shadow: 0 0 40px rgba(0, 242, 254, 0.18); letter-spacing: 6px; white-space: nowrap; pointer-events: none; user-select: none; z-index: 1; opacity: 0; transition: 0.3s ease; }
+    #bg-name { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-6deg) scale(0.9); font-family: 'Rubik Spray Paint', Impact, cursive; font-size: clamp(65px, 18vw, 220px); color: rgba(var(--rgb), 0.12); text-shadow: 0 0 40px rgba(var(--rgb), 0.18); letter-spacing: 6px; white-space: nowrap; pointer-events: none; user-select: none; z-index: 1; opacity: 0; transition: 0.3s ease; }
     #bg-name.active { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
-    h2, .grid, #shareBtn { position: relative; z-index: 2; }
+    h2, .motto, .grid, .actions { position: relative; z-index: 2; }
     #intro { position: fixed; inset: 0; background: #050508; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; padding: 20px; text-align: center; transition: 0.8s cubic-bezier(0.77, 0, 0.175, 1); }
-    #intro h1 { font-family: 'Rubik Spray Paint', Impact, cursive; font-size: clamp(32px, 8vw, 68px); color: #00f2fe; text-transform: uppercase; letter-spacing: 10px; opacity: 0.35; margin-bottom: 35px; transform: rotate(-3deg); transition: 1.2s ease-out; }
-    #enterBtn, #shareBtn { background: transparent; color: #00f2fe; border: 1px solid #00f2fe; padding: 14px 36px; font-size: 15px; letter-spacing: 4px; text-transform: uppercase; border-radius: 30px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 242, 254, 0.25); transition: 0.25s ease; }
-    #enterBtn:hover, #shareBtn:hover { background: #00f2fe; color: #050508; box-shadow: 0 0 25px rgba(0, 242, 254, 0.8); }
-    body.started #intro h1 { opacity: 1; letter-spacing: 6px; text-shadow: 0 0 35px rgba(0, 242, 254, 0.95); transform: rotate(-3deg) scale(1.08); }
+    #intro h1 { font-family: 'Rubik Spray Paint', Impact, cursive; font-size: clamp(32px, 8vw, 68px); color: var(--accent); text-transform: uppercase; letter-spacing: 10px; opacity: 0.35; margin-bottom: 35px; transform: rotate(-3deg); transition: 1.2s ease-out; }
+    .btn { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 14px 36px; font-size: 15px; letter-spacing: 4px; text-transform: uppercase; border-radius: 30px; cursor: pointer; box-shadow: 0 0 15px rgba(var(--rgb), 0.25); transition: 0.25s ease; }
+    .btn:hover { background: var(--accent); color: #050508; box-shadow: 0 0 25px rgba(var(--rgb), 0.8); }
+    body.started #intro h1 { opacity: 1; letter-spacing: 6px; text-shadow: 0 0 35px rgba(var(--rgb), 0.95); transform: rotate(-3deg) scale(1.08); }
     body.started #enterBtn { opacity: 0; pointer-events: none; }
     body.hide-intro #intro { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-    h2 { letter-spacing: 6px; font-size: 20px; color: #00f2fe; margin-bottom: 30px; text-transform: uppercase; text-align: center; opacity: 0; transform: translateY(-20px); transition: 0.7s ease-out 0.3s; }
-    body.hide-intro h2 { opacity: 1; transform: translateY(0); }
+    h2 { letter-spacing: 6px; font-size: 20px; color: var(--accent); margin: 0 0 12px 0; text-transform: uppercase; text-align: center; opacity: 0; transform: translateY(-20px); transition: 0.7s ease-out 0.3s; }
+    .motto { letter-spacing: 4px; font-size: 12px; font-weight: bold; color: #ffffff; background: rgba(var(--rgb), 0.1); border: 1px solid rgba(var(--rgb), 0.35); padding: 6px 18px; border-radius: 20px; text-transform: uppercase; margin-bottom: 28px; box-shadow: 0 0 12px rgba(var(--rgb), 0.2); opacity: 0; transform: translateY(-15px); transition: 0.7s ease-out 0.4s; }
+    .motto span { color: var(--accent); }
+    body.hide-intro h2, body.hide-intro .motto { opacity: 1; transform: translateY(0); }
     .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 750px; }
     .card { text-decoration: none; color: white; background: rgba(20, 20, 31, 0.82); backdrop-filter: blur(4px); border: 1px solid #2a2a3d; padding: 18px 28px; border-radius: 12px; text-align: center; min-width: 130px; opacity: 0; transform: translateY(35px) scale(0.9); transition: 0.5s ease; }
     body.hide-intro .card { opacity: 1; transform: translateY(0) scale(1); transition-delay: 0.5s; }
-    body.hide-intro .card:hover { transform: translateY(-5px) scale(1.03); border-color: #00f2fe; box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transition-delay: 0s; }
+    body.hide-intro .card:hover { transform: translateY(-5px) scale(1.03); border-color: var(--accent); box-shadow: 0 0 20px rgba(var(--rgb), 0.4); transition-delay: 0s; }
     .name { display: block; font-size: 20px; font-weight: bold; letter-spacing: 2px; margin-bottom: 6px; }
     .handle { display: block; font-size: 13px; color: #8a8aa3; }
-    .card:hover .name { color: #00f2fe; }
+    .card:hover .name { color: var(--accent); }
     .card:hover .handle { color: #fff; }
-    #shareBtn { margin-top: 32px; padding: 11px 26px; font-size: 12px; opacity: 0; transform: translateY(20px); }
-    body.hide-intro #shareBtn { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
+    .actions { display: flex; gap: 12px; margin-top: 32px; opacity: 0; transform: translateY(20px); transition: 0.5s ease; }
+    body.hide-intro .actions { opacity: 1; transform: translateY(0); transition-delay: 0.8s; }
+    .actions .btn { padding: 10px 22px; font-size: 11px; letter-spacing: 3px; }
   </style>
 </head>
 <body>
   <canvas id="particles"></canvas><div id="bg-name"></div>
-  <div id="intro"><h1>THE NINETH CHURCH</h1><button id="enterBtn" onclick="startExperience()">Enter</button></div>
+  <div id="intro"><h1>THE NINETH CHURCH</h1><button id="enterBtn" class="btn" onclick="startExperience()">Enter</button></div>
   <h2>THE NINETH CHURCH</h2>
+  <div class="motto"><span>MOTTO:</span> "WE DON'T SNITCH"</div>
   <div class="grid">
     <a class="card" href="#" target="_blank"><span class="name">KAREEM</span><span class="handle">@militan_0fficial</span></a>
     <a class="card" href="#" target="_blank"><span class="name">MUGUNA</span><span class="handle">@brian_vad</span></a>
@@ -47,18 +52,23 @@
     <a class="card" href="#" target="_blank"><span class="name">OWENGA</span><span class="handle">@joshuabruckly</span></a>
     <a class="card" href="#" target="_blank"><span class="name">ISSACK</span><span class="handle">@underrated_esir</span></a>
   </div>
-  <button id="shareBtn" onclick="shareSite()">Share Link</button>
+  <div class="actions">
+    <button id="themeBtn" class="btn" onclick="cycleTheme()">Theme</button>
+    <button id="shareBtn" class="btn" onclick="shareSite()">Share Link</button>
+  </div>
   <script>
-    var S = String.fromCharCode;
+    var S = String.fromCharCode, themes = [{ h: '#00f2fe', r: '0, 242, 254' }, { h: '#ffd700', r: '255, 215, 0' }, { h: '#ff2a5f', r: '255, 42, 95' }, { h: '#39ff14', r: '57, 255, 20' }], ti = 0;
     var ig = S(104,116,116,112,115,58,47,47,119,119,119,46,105,110,115,116,97,103,114,97,109,46,99,111,109,47);
     var gf = S(104,116,116,112,115,58,47,47,102,111,110,116,115,46,103,111,111,103,108,101,97,112,105,115,46,99,111,109,47,99,115,115,50,63,102,97,109,105,108,121,61,82,117,98,105,107,43,83,112,114,97,121,43,80,97,105,110,116,38,100,105,115,112,108,97,121,61,115,119,97,112);
     var w3 = S(104,116,116,112,58,47,47,119,119,119,46,119,51,46,111,114,103,47,50,48,48,48,47,115,118,103);
     document.getElementById('fontLink').href = gf;
-    document.getElementById('favicon').href = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="' + w3 + '" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#050508"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#00f2fe" stroke-width="3"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#00f2fe" font-family="Arial" font-weight="bold" font-size="38">9</text></svg>');
+    function setFav(col) { document.getElementById('favicon').href = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="' + w3 + '" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#050508"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="' + col + '" stroke-width="3"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="' + col + '" font-family="Arial" font-weight="bold" font-size="38">9</text></svg>'); }
+    setFav(themes[0].h);
+    function cycleTheme() { ti = (ti + 1) % themes.length; document.documentElement.style.setProperty('--accent', themes[ti].h); document.documentElement.style.setProperty('--rgb', themes[ti].r); setFav(themes[ti].h); }
     var c = document.getElementById('particles'), x = c.getContext('2d'), w, h, d = [];
     function rz() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; } window.onresize = rz; rz();
     for (var i = 0; i < 55; i++) d.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+0.6, vx: (Math.random()-0.5)*0.4, vy: -Math.random()*0.6-0.15, a: Math.random()*0.5+0.2 });
-    (function loop() { x.clearRect(0,0,w,h); d.forEach(function(o) { o.x+=o.vx; o.y+=o.vy; if(o.y<0){o.y=h;o.x=Math.random()*w;} if(o.x<0)o.x=w; if(o.x>w)o.x=0; x.beginPath(); x.arc(o.x,o.y,o.r,0,6.28); x.fillStyle='rgba(0,242,254,'+o.a+')'; x.shadowBlur=8; x.shadowColor='#00f2fe'; x.fill(); }); requestAnimationFrame(loop); })();
+    (function loop() { x.clearRect(0,0,w,h); d.forEach(function(o) { o.x+=o.vx; o.y+=o.vy; if(o.y<0){o.y=h;o.x=Math.random()*w;} if(o.x<0)o.x=w; if(o.x>w)o.x=0; x.beginPath(); x.arc(o.x,o.y,o.r,0,6.28); x.fillStyle='rgba('+themes[ti].r+','+o.a+')'; x.shadowBlur=8; x.shadowColor=themes[ti].h; x.fill(); }); requestAnimationFrame(loop); })();
     var bg = document.getElementById('bg-name');
     document.querySelectorAll('.card').forEach(function(el) {
       var n = el.querySelector('.name').textContent, u = el.querySelector('.handle').textContent.replace('@','').trim();
