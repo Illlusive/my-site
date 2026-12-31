@@ -1,9 +1,10 @@
 
+
 <!DOCTYPE html>
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE SQUAD</title>
+  <title>THE NINETH CHURCH</title>
   <style>
     body {
       margin: 0;
@@ -16,14 +17,97 @@
       font-family: 'Segoe UI', Arial, sans-serif;
       color: white;
       padding: 20px;
+      overflow-x: hidden;
     }
+
+    /* Full-Screen Opening Splash */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: #050508;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+      text-align: center;
+      animation: slideUpOut 0.8s cubic-bezier(0.77, 0, 0.175, 1) 2.2s forwards;
+    }
+
+    #intro h1 {
+      font-size: clamp(26px, 6vw, 52px);
+      color: #00f2fe;
+      text-transform: uppercase;
+      letter-spacing: 14px;
+      opacity: 0;
+      text-shadow: 0 0 25px rgba(0, 242, 254, 0.8);
+      animation: titleReveal 1.6s ease-out 0.2s forwards;
+    }
+
+    @keyframes titleReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.85);
+        letter-spacing: 22px;
+        filter: blur(8px);
+      }
+      60% {
+        opacity: 1;
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 8px;
+      }
+    }
+
+    @keyframes slideUpOut {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    /* Main Page Reveal */
+    @keyframes fadeDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popUp {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     h2 {
       letter-spacing: 6px;
-      font-size: 16px;
+      font-size: 20px;
       color: #00f2fe;
       margin-bottom: 30px;
       text-transform: uppercase;
+      text-align: center;
+      opacity: 0;
+      animation: fadeDown 0.7s ease-out 2.6s forwards;
     }
+
     .grid {
       display: flex;
       flex-wrap: wrap;
@@ -31,6 +115,7 @@
       gap: 15px;
       max-width: 750px;
     }
+
     .card {
       text-decoration: none;
       color: white;
@@ -40,8 +125,20 @@
       border-radius: 12px;
       text-align: center;
       min-width: 130px;
-      transition: all 0.25s ease;
+      opacity: 0;
+      animation: popUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+
+    .card:nth-child(1) { animation-delay: 2.8s; }
+    .card:nth-child(2) { animation-delay: 2.9s; }
+    .card:nth-child(3) { animation-delay: 3.0s; }
+    .card:nth-child(4) { animation-delay: 3.1s; }
+    .card:nth-child(5) { animation-delay: 3.2s; }
+    .card:nth-child(6) { animation-delay: 3.3s; }
+    .card:nth-child(7) { animation-delay: 3.4s; }
+    .card:nth-child(8) { animation-delay: 3.5s; }
+
     .name {
       display: block;
       font-size: 20px;
@@ -49,27 +146,35 @@
       letter-spacing: 2px;
       margin-bottom: 6px;
     }
+
     .handle {
       display: block;
       font-size: 13px;
       color: #8a8aa3;
       letter-spacing: 0.5px;
     }
+
     .card:hover, .card:active {
-      transform: translateY(-5px);
+      transform: translateY(-5px) scale(1.03);
       border-color: #00f2fe;
       box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
     }
+
     .card:hover .name, .card:active .name {
       color: #00f2fe;
     }
+
     .card:hover .handle, .card:active .handle {
       color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <h2>The Squad</h2>
+  <div id="intro">
+    <h1>THE NINETH CHURCH</h1>
+  </div>
+
+  <h2>THE NINETH CHURCH</h2>
   <div class="grid">
     <a class="card" href="https://instagram.com" target="_blank">
       <span class="name">KAREEM</span>
@@ -106,4 +211,3 @@
   </div>
 </body>
 </html>
-
